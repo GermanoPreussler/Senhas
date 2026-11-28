@@ -212,20 +212,6 @@ async function checkHibp(pw, score, times) {
   }
 }
 
-/* =================== status de conexão =================== */
-
-function updateStatus() {
-  const el = document.getElementById("net-status");
-  if (!el) return;
-  el.textContent = navigator.onLine
-    ? "Online: Verificação de vazamentos ativa, toda a análise de força roda no seu dispositivo"
-    : "Offline: Análise de força funciona 100% normalmente, apenas a checagem de vazamentos fica indisponível";
-}
-
-window.addEventListener("online", updateStatus);
-window.addEventListener("offline", updateStatus);
-updateStatus();
-
 /* =================== aba gerar =================== */
 
 const CHARSETS = {

@@ -15,12 +15,8 @@
 <div class="container">
   <header>
     <h1>Kit de <span>Senhas</span></h1>
-    <p>Verifique e gere senhas seguras direto no seu navegador.</p>
+    <p>Teste suas senhas e gere senhas seguras direto no seu navegador.</p>
   </header>
-
-  <div class="promise">Sua senha <strong>nunca sai do seu navegador</strong>. Nada é enviado, salvo ou registrado, exceto 5 caracteres de um hash, usados só para checar vazamentos (e que não permitem reconstruir a senha) <a href=explicacao.html class="green"> Como funciona</a>.</div>
-
-  <div id="net-status" class="net-status"></div>
 
   <nav class="tabs">
     <button id="tab-btn-checker" class="active" onclick="showTab('checker')">Verificar senha</button>
@@ -32,7 +28,7 @@
     <div class="card">
       <label class="field-label" for="pw-input">Digite a senha para analisar</label>
       <div class="input-wrap">
-        <input type="password" id="pw-input" placeholder="Digite aqui…" autocomplete="off" spellcheck="false">
+        <input type="password" id="pw-input" maxlength="99" placeholder="Digite aqui…" autocomplete="off" spellcheck="false">
         <button class="toggle-btn" id="show-btn" onclick="toggleVisibility()">mostrar</button>
       </div>
 
@@ -40,6 +36,10 @@
         <span></span><span></span><span></span><span></span><span></span>
       </div>
       <div class="verdict" id="verdict">—</div>
+
+      <div id="flag-hibp" class="flag bad"></div>
+      <div id="flag-hibp-ok" class="flag ok">Não encontramos esta senha em nenhum vazamento conhecido.</div>
+      <div id="flag-hibp-err" class="flag warning">Não foi possível consultar vazamentos agora. Sua senha continua protegida, nada foi enviado.</div>
 
       <div class="times">
         <div class="time-row">
@@ -55,12 +55,10 @@
           <span class="value" id="time-online">—</span>
         </div>
       </div>
-
-      <div id="flag-hibp" class="flag bad"></div>
-      <div id="flag-hibp-ok" class="flag ok">Não encontramos esta senha em nenhum vazamento conhecido.</div>
-      <div id="flag-hibp-err" class="flag warning">Não foi possível consultar vazamentos agora. Sua senha continua protegida, nada foi enviado.</div>
-
     </div>
+
+    <div class="promise">Sua senha <strong>nunca sai do seu navegador</strong>. Nada é enviado, salvo ou registrado, exceto 5 caracteres de um hash, usados só para checar vazamentos (e que não permitem reconstruir a senha) <a href="explicacao.html">Como funciona</a>.</div>
+
   </section>
 
   <!-- ABA: GERAR -->
@@ -104,7 +102,7 @@
   </section>
 
   <footer>
-    <p>A análise de força acontece 100% no seu navegador. A checagem de vazamentos usa o sistema de k-anonimato do <a href="https://haveibeenpwned.com" target="_blank" rel="noopener">Have I Been Pwned</a> A estimativa de força usa a biblioteca <a href="https://github.com/dropbox/zxcvbn" target="_blank" rel="noopener">zxcvbn</a> (Dropbox), calibrada com padrões em inglês; senhas com palavras em português podem receber notas otimistas, por isso a checagem de vazamentos é a fonte mais confiável.</p>
+    <p>A análise de força acontece 100% no seu navegador. A checagem de vazamentos usa o sistema de k-anonimato do <a href="https://haveibeenpwned.com" target="_blank" rel="noopener">Have I Been Pwned</a>. A estimativa de força usa a biblioteca <a href="https://github.com/dropbox/zxcvbn" target="_blank" rel="noopener">zxcvbn</a> (Dropbox), calibrada com padrões em inglês, senhas com palavras em português podem receber notas otimistas, por isso a checagem de vazamentos é a fonte mais confiável.</p>
   </footer>
 </div>
 
